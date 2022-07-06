@@ -18,12 +18,13 @@
 
 ```json
 {
-    "id": "사용자 아이디",
-    "pw": "사용자 비밀번호",
-    "email": "사용자 이메일",
-    "phone": "사용자 전화번호",
-    "name": "사용자 본명",
-    "nickname": "사용자 별칭"
+    "id": "사용자 아이디(string)",
+    "pw": "사용자 비밀번호(string)",
+    "email": "사용자 이메일(string)",
+    "phone": "사용자 전화번호(string)",
+    "name": "사용자 본명(string)",
+    "nickname": "사용자 별칭(string)",
+    "profileImage": "사용자 프로필 사진 url(string)"
 }
 ```
 
@@ -40,16 +41,17 @@
 
 ```json
 {
-    "id": "아이디 유효성 검사 결과",
-    "pw": "비밀번호 유효성 검사 결과",
-    "email": "이메일 유효성 검사 결과",
-    "phone": "전화번호 유효성 검사 결과",
-    "name": "본명 유효성 검사 결과",
-    "nickname": "별칭 유효성 검사 결과"
+    "id": "아이디 유효성 검사 결과(string)",
+    "pw": "비밀번호 유효성 검사 결과(string)",
+    "email": "이메일 유효성 검사 결과(string)",
+    "phone": "전화번호 유효성 검사 결과(string)",
+    "name": "본명 유효성 검사 결과(string)",
+    "nickname": "별칭 유효성 검사 결과(string)"
 }
 ```
 
 -   유효성 검사에서 통과한 항목은 값이 비어있음.
+-   프로필 사진은 유효성 검사를 시행하지 않음.
 
 ###### 400 Bad Request
 
@@ -58,7 +60,7 @@
 
 ```json
 {
-    "message": "오류 메세지"
+    "message": "오류 메세지(string)"
 }
 ```
 
@@ -73,7 +75,7 @@
 ```json
 {
     "Content-Type": "application/json",
-    "Authorization": "Access Token"
+    "Authorization": "Access Token(string)"
 }
 ```
 
@@ -86,11 +88,12 @@
 
 ```json
 {
-    "id": "사용자 아이디",
-    "email": "사용자 이메일",
-    "phone": "사용자 전화번호",
-    "name": "사용자 본명",
-    "nickname": "사용자 별칭"
+    "id": "사용자 아이디(string)",
+    "email": "사용자 이메일(string)",
+    "phone": "사용자 전화번호(string)",
+    "name": "사용자 본명(string)",
+    "nickname": "사용자 별칭(string)",
+    "profileImage": "사용자 프로필 사진 url(string)"
 }
 ```
 
@@ -117,7 +120,7 @@
 ```json
 {
     "Content-Type": "application/json",
-    "Authorization": "Access Token"
+    "Authorization": "Access Token(string)"
 }
 ```
 
@@ -125,11 +128,12 @@
 
 ```json
 {
-    "pw": "사용자 비밀번호",
-    "email": "사용자 이메일",
-    "phone": "사용자 전화번호",
-    "name": "사용자 본명",
-    "nickname": "사용자 별칭"
+    "pw": "사용자 비밀번호(string)",
+    "email": "사용자 이메일(string)",
+    "phone": "사용자 전화번호(string)",
+    "name": "사용자 본명(string)",
+    "nickname": "사용자 별칭(string)",
+    "profileImage": "사용자 프로필 사진 url(string)"
 }
 ```
 
@@ -146,7 +150,7 @@
 
 ```json
 {
-    "message": "오류 메세지"
+    "message": "오류 메세지(string)"
 }
 ```
 
@@ -169,13 +173,16 @@
 
 ```json
 {
-    "pw": "비밀번호 유효성 검사 결과",
-    "email": "이메일 유효성 검사 결과",
-    "phone": "전화번호 유효성 검사 결과",
-    "name": "본명 유효성 검사 결과",
-    "nickname": "별칭 유효성 검사 결과"
+    "pw": "비밀번호 유효성 검사 결과(string)",
+    "email": "이메일 유효성 검사 결과(string)",
+    "phone": "전화번호 유효성 검사 결과(string)",
+    "name": "본명 유효성 검사 결과(string)",
+    "nickname": "별칭 유효성 검사 결과(string)"
 }
 ```
+
+-   유효성 검사를 통과한 항목은 값이 비어있음.
+-   프로필 사진은 유효성 검사를 하지 않음.
 
 #### DELETE
 
@@ -186,7 +193,7 @@
 ```json
 {
     "Content-Type": "application/json",
-    "Authorization": "Access Token"
+    "Authorization": "Access Token(string)"
 }
 ```
 
@@ -216,8 +223,8 @@
 
 ##### Query String:
 
--   size: 한 페이지당 불러올 물품 수(default: 4)
--   page: 페이지(default: 1)
+-   size: 한 페이지당 불러올 물품 수(default: 4, number)
+-   page: 페이지(default: 1, number)
 
 ##### Response:
 
@@ -227,10 +234,29 @@
 
 ```json
 {
-    "page": "현재 페이지",
-    "size": "한 페이지당 물품 수",
-    "totPage": "총 페이지 수",
-    "products": []
+    "page": "현재 페이지(number)",
+    "size": "한 페이지당 물품 수(number)",
+    "totPage": "총 페이지 수(number)",
+    "products": [
+        {
+            "id": "상품 id(number)",
+            "title": "상품 제목(string)",
+            "content": "상품 내용(string)",
+            "price": "상품 가격(number, optional)",
+            "categoryId": "카테고리 id(number)",
+            "userId": "등록한 사용자 id(string)",
+            "views": "조회수(number)",
+            "wishes": "담은 수(number)",
+            "images": [
+                {
+                    "id": "이미지 id(number)",
+                    "productId": "상품 id(number)",
+                    "url": "이미지 url(number)",
+                    "sequence": "이미지 순서(number)"
+                }
+            ]
+        }
+    ]
 }
 ```
 
@@ -249,7 +275,7 @@
 ```json
 {
     "Content-Type": "application/json",
-    "Authorization": "Access Token"
+    "Authorization": "Access Token(string)"
 }
 ```
 
