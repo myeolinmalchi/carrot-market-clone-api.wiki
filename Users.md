@@ -41,12 +41,12 @@
 
 ```json
 {
-    "id": "아이디 유효성 검사 결과(string)",
-    "pw": "비밀번호 유효성 검사 결과(string)",
-    "email": "이메일 유효성 검사 결과(string)",
-    "phone": "전화번호 유효성 검사 결과(string)",
-    "name": "본명 유효성 검사 결과(string)",
-    "nickname": "별칭 유효성 검사 결과(string)"
+    "id": "아이디 유효성 검사 결과(optional, string)",
+    "pw": "비밀번호 유효성 검사 결과(optional, string)",
+    "email": "이메일 유효성 검사 결과(optional, string)",
+    "phone": "전화번호 유효성 검사 결과(optional, string)",
+    "name": "본명 유효성 검사 결과(optional, string)",
+    "nickname": "별칭 유효성 검사 결과(optional, string)"
 }
 ```
 
@@ -173,11 +173,11 @@
 
 ```json
 {
-    "pw": "비밀번호 유효성 검사 결과(string)",
-    "email": "이메일 유효성 검사 결과(string)",
-    "phone": "전화번호 유효성 검사 결과(string)",
-    "name": "본명 유효성 검사 결과(string)",
-    "nickname": "별칭 유효성 검사 결과(string)"
+    "pw": "비밀번호 유효성 검사 결과(optional, string)",
+    "email": "이메일 유효성 검사 결과(optional, string)",
+    "phone": "전화번호 유효성 검사 결과(optional, string)",
+    "name": "본명 유효성 검사 결과(optional, string)",
+    "nickname": "별칭 유효성 검사 결과(optional, string)"
 }
 ```
 
@@ -215,6 +215,61 @@
 
 -   존재하지 않는 사용자임.
 
+### `api/v1/users/auth/login`
+
+#### POST
+
+-   로그인.
+
+##### Request Header:
+
+```json
+{
+    "Content-Type": "application/json"
+}
+```
+
+##### Request Body:
+
+```json
+{
+    "id": "사용자 아이디(string)",
+    "pw": "사용자 비밀번호(string),"
+}
+```
+
+##### Response:
+
+###### 200 Ok:
+
+-   로그인 성공
+-   header:
+
+```json
+{
+    "Authorization": "Access Token(string)"
+}
+```
+
+###### 400 Bad Request:
+
+-   올바르지 않은 요청.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
+###### 401 Unauthorized:
+
+-   사용자의 비밀번호가 일치하지 않음.
+
+###### 404 Not Found:
+
+-   존재하지 않는 사용자임.
+
 ### `api/v1/users/{user_id}/products`
 
 #### GET
@@ -242,7 +297,7 @@
             "id": "상품 id(number)",
             "title": "상품 제목(string)",
             "content": "상품 내용(string)",
-            "price": "상품 가격(number, optional)",
+            "price": "상품 가격(optional, number)",
             "categoryId": "카테고리 id(number)",
             "userId": "등록한 사용자 id(string)",
             "views": "조회수(number)",
@@ -251,12 +306,23 @@
                 {
                     "id": "이미지 id(number)",
                     "productId": "상품 id(number)",
-                    "url": "이미지 url(number)",
+                    "url": "이미지 url(string)",
                     "sequence": "이미지 순서(number)"
                 }
             ]
         }
     ]
+}
+```
+
+###### 400 Bad Reqeust:
+
+-   올바르지 않은 요청.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
 }
 ```
 
@@ -296,15 +362,3 @@
 ###### 404 Not Found:
 
 -   존재하지 않는 물품임.
-
-### `api/v1/users/{user_id}/products/{product_id}/comments`
-
-#### POST
-
--   물품에 댓글을 남긴다.
-
-### `api/v1/users/{user_id}/comments/{comment_id}/reply`
-
-#### POST
-
--   댓글에 답글을 남긴다.
