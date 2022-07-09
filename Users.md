@@ -18,9 +18,8 @@
 
 ```json
 {
-    "id": "사용자 아이디(string)",
-    "pw": "사용자 비밀번호(string)",
     "email": "사용자 이메일(string)",
+    "pw": "사용자 비밀번호(string)",
     "phone": "사용자 전화번호(string)",
     "name": "사용자 본명(string)",
     "nickname": "사용자 별칭(string)",
@@ -41,9 +40,8 @@
 
 ```json
 {
-    "id": "아이디 유효성 검사 결과(optional, string)",
-    "pw": "비밀번호 유효성 검사 결과(optional, string)",
     "email": "이메일 유효성 검사 결과(optional, string)",
+    "pw": "비밀번호 유효성 검사 결과(optional, string)",
     "phone": "전화번호 유효성 검사 결과(optional, string)",
     "name": "본명 유효성 검사 결과(optional, string)",
     "nickname": "별칭 유효성 검사 결과(optional, string)"
@@ -129,13 +127,14 @@
 ```json
 {
     "pw": "사용자 비밀번호(string)",
-    "email": "사용자 이메일(string)",
     "phone": "사용자 전화번호(string)",
     "name": "사용자 본명(string)",
     "nickname": "사용자 별칭(string)",
     "profileImage": "사용자 프로필 사진 url(string)"
 }
 ```
+
+-   id 및 email은 수정할 수 없다.
 
 ##### Response:
 
@@ -174,7 +173,6 @@
 ```json
 {
     "pw": "비밀번호 유효성 검사 결과(optional, string)",
-    "email": "이메일 유효성 검사 결과(optional, string)",
     "phone": "전화번호 유효성 검사 결과(optional, string)",
     "name": "본명 유효성 검사 결과(optional, string)",
     "nickname": "별칭 유효성 검사 결과(optional, string)"
@@ -278,8 +276,8 @@
 
 ##### Query String:
 
--   size: 한 페이지당 불러올 물품 수(default: 4, number)
--   page: 페이지(default: 1, number)
+-   size: 불러올 물품 수(default: 10, number)
+-   last: 이전에 불러온 물품 목록의 마지막 product id. 값이 없을 경우 가장 최근의 물품 목록부터 불러온다.(optional, number)
 
 ##### Response:
 
@@ -289,9 +287,7 @@
 
 ```json
 {
-    "page": "현재 페이지(number)",
-    "size": "한 페이지당 물품 수(number)",
-    "totPage": "총 페이지 수(number)",
+    "size": "불러온 물품 수(number)",
     "products": [
         {
             "id": "상품 id(number)",
@@ -300,6 +296,7 @@
             "price": "상품 가격(optional, number)",
             "categoryId": "카테고리 id(number)",
             "userId": "등록한 사용자 id(string)",
+            "regdate": "등록일자(regdate)",
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
             "images": [
