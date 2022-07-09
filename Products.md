@@ -69,12 +69,22 @@
 
 ```json
 {
-    "Content-Type": "application/json",
+    "Content-Type": "multipart/form-data",
     "Authorization": "Access Token(string)"
 }
 ```
 
 ##### Request Body:
+
+###### 이미지 파트
+
+-   form name: "files"
+-   사용자가 등록한 이미지를 순서대로 포함시킨다.
+
+###### json 파트
+
+-   form name: "json"
+-   이미지를 제외한 물품의 정보를 json string으로 포함시킨다.
 
 ```json
 {
@@ -82,13 +92,7 @@
     "content": "물품 내용(string)",
     "price": "물품 가격(optional, number)",
     "categoryId": "카테고리 id(number)",
-    "userId": "등록할 사용자 id(string)",
-    "images": [
-        {
-            "url": "이미지 url(string)",
-            "sequence": ""
-        }
-    ]
+    "userId": "등록할 사용자 id(string)"
 }
 ```
 
