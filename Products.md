@@ -9,10 +9,10 @@
 ##### Query String:
 
 -   keyword: 제목 또는 내용에서 찾을 키워드(optional, string)
--   size: 한 페이지당 불러올 물품 수(default: 4, number)
--   page: 페이지(default: 1, number)
+-   size: 불러올 물품 수(default: 10, number)
 -   category: 카테고리 아이디(optional, number)
 -   sort: ENUM("price", "regdate", "pricedesc", "regdatedesc") (default: "regdatedesc", string)
+-   last: 이전에 불러온 물품 목록의 마지막 product id. 값이 없을 경우 가장 최근의 물품 목록부터 불러온다.(optional, number)
 
 ##### Response:
 
@@ -24,10 +24,8 @@
 ```json
 {
     "keyword": "검색 키워드(optional, string)",
-    "page": "현재 페이지(number)",
-    "size": "한 페이지당 물품 수(number)",
+    "size": "불러온 물품 수(number)",
     "category": "카테고리 아이디(optional, number)",
-    "totPage": "총 페이지 수(number)",
     "products": [
         {
             "id": "상품 id(number)",
@@ -36,6 +34,7 @@
             "price": "상품 가격(number, optional)",
             "categoryId": "카테고리 id(number)",
             "userId": "등록한 사용자 id(string)",
+            "regdate": "등록일자(timestamep)",
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
             "images": [
@@ -150,6 +149,7 @@
     "price": "상품 가격(number, optional)",
     "categoryId": "카테고리 id(number)",
     "userId": "등록한 사용자 id(string)",
+    "regdate": "등록일자(timestamp)",
     "views": "조회수(number)",
     "wishes": "담은 수(number)",
     "images": [
