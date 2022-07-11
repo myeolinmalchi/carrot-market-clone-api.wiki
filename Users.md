@@ -327,6 +327,82 @@
 
 -   존재하지 않는 사용자임.
 
+#### POST
+
+-   물품을 등록한다.
+
+##### Reqeust Header:
+
+```json
+{
+    "Content-Type": "multipart/form-data",
+    "Authorization": "Access Token(string)"
+}
+```
+
+##### Request Body:
+
+###### 이미지 파트
+
+-   form name: "files"
+-   사용자가 등록한 이미지를 순서대로 포함시킨다.
+
+###### json 파트
+
+-   form name: "json"
+-   이미지를 제외한 물품의 정보를 json string으로 포함시킨다.
+
+```json
+{
+    "title": "물품 제목(string)",
+    "content": "물품 내용(string)",
+    "price": "물품 가격(optional, number)",
+    "categoryId": "카테고리 id(number)",
+    "userId": "등록할 사용자 id(string)"
+}
+```
+
+##### Response:
+
+###### 201 Created:
+
+-   물품이 정상적으로 등록됨.
+
+###### 400 Bad Request:
+
+-   올바르지 않은 요청.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
+###### 401 Unauthorized:
+
+-   유효하지 않거나 만료된 토큰임.
+
+###### 403 Forbidden:
+
+-   물품 정보 및 토큰에 포함된 사용자 id가 일치하지 않음.
+
+###### 422 Unprocessable Entity:
+
+-   물품 정보가 유효성 검사를 통과하지 못함.
+-   body:
+
+```json
+{
+    "title": "물품 제목 유효성 검사 결과(optional, string)",
+    "content": "물품 내용 유효성 검사 결과(optional, string)",
+    "price": "물품 가격 유효성 검사 결과(optional, string)"
+}
+```
+
+-   유효성 검사를 통과한 항목은 값이 비어있음.
+-   카테고리 id, 사용자 id, 이미지 리스트는 유효성 검사를 하지 않음.
+
 ### `api/v1/users/{user_id}/products/{product_id}/wish`
 
 #### POST
@@ -359,3 +435,44 @@
 ###### 404 Not Found:
 
 -   존재하지 않는 물품임.
+
+### `api/v1/user/{user_id}/products/{product_id}`
+
+#### PUT
+
+-   물품의 정보를 수정한다.
+
+#### DELETE
+
+-   물품을 삭제한다.
+
+##### Request Body:
+
+##### Response:
+
+###### 200 Ok:
+
+-   물품을 정상적으로 삭제함.
+
+###### 400 Bad Request:
+
+-   올바르지 않은 요청
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
+###### 401 Unauthorized:
+
+-   유효하지 않거나 만료된 토큰.
+
+###### 403 Forbidden:
+
+-   user_id 정보가 일치하지 않거나 존재하지 않는 사용자.
+
+###### 404 Not found:
+
+-   존재하지 않는 물품.
