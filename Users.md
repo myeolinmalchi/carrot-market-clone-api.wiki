@@ -424,17 +424,63 @@
 
 -   물품을 정상적으로 찜함.
 
+###### 400 Bad Request:
+
+-   올바르지 않은 요청.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
 ###### 401 Unauthorized:
 
 -   유효하지 않거나 만료된 토큰임.
 
 ###### 403 Forbidden:
 
--   사용자 아이디 정보가 일치하지 않거나 존재하지 않는 사용자임.
+-   이미 찜한 상품임.
 
 ###### 404 Not Found:
 
--   존재하지 않는 물품임.
+-   존재하지 않는 물품 또는 사용자.
+
+#### DELETE
+
+- 찜한 물품을 취소한다.
+
+##### Request Header:
+```json
+{
+    "Content-Type": "application/json",
+    "Authorization": "Access Token(string)"
+}
+```
+
+##### Response:
+
+###### 200 Ok:
+- 정상적으로 찜한 물품을 취소함.
+
+###### 400 Bad Request:
+-   올바르지 않은 요청.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
+###### 401 Unauthorized:
+
+- 유효하지 않거나 만료된 토큰임.
+
+###### 404 Not Found:
+- 찜하지 않은 물품.
+
 
 ### `api/v1/user/{user_id}/products/{product_id}`
 
@@ -472,6 +518,10 @@
 ###### 403 Forbidden:
 
 -   user_id 정보가 일치하지 않거나 존재하지 않는 사용자.
+
+###### 404 Not found:
+
+-   존재하지 않는 물품.
 
 ###### 404 Not found:
 
