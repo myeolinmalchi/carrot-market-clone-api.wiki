@@ -10,11 +10,21 @@
 
 ```json
 {
-    "Content-Type": "application/json"
+    "Content-Type": "multipart/form-data"
 }
 ```
 
-##### Reqeust Body:
+##### Request Body:
+
+###### 이미지 파트
+
+-   form name: "file"
+-   사용자가 등록한 프로필 이미지를 포함한다.
+
+###### json 파트
+
+-   form name: "json"
+-   프로필 이미지를 제외한 사용자의 정보를 json string으로 포함한다.
 
 ```json
 {
@@ -22,8 +32,7 @@
     "pw": "사용자 비밀번호(string)",
     "phone": "사용자 전화번호(string)",
     "name": "사용자 본명(string)",
-    "nickname": "사용자 별칭(string)",
-    "profileImage": "사용자 프로필 사진 url(string)"
+    "nickname": "사용자 별칭(string)"
 }
 ```
 
@@ -345,12 +354,12 @@
 ###### 이미지 파트
 
 -   form name: "files"
--   사용자가 등록한 이미지를 순서대로 포함시킨다.
+-   사용자가 등록한 이미지를 순서대로 포함한다.
 
 ###### json 파트
 
 -   form name: "json"
--   이미지를 제외한 물품의 정보를 json string으로 포함시킨다.
+-   이미지를 제외한 물품의 정보를 json string으로 포함한다.
 
 ```json
 {
@@ -449,9 +458,10 @@
 
 #### DELETE
 
-- 찜한 물품을 취소한다.
+-   찜한 물품을 취소한다.
 
 ##### Request Header:
+
 ```json
 {
     "Content-Type": "application/json",
@@ -462,9 +472,11 @@
 ##### Response:
 
 ###### 200 Ok:
-- 정상적으로 찜한 물품을 취소함.
+
+-   정상적으로 찜한 물품을 취소함.
 
 ###### 400 Bad Request:
+
 -   올바르지 않은 요청.
 -   body:
 
@@ -476,11 +488,11 @@
 
 ###### 401 Unauthorized:
 
-- 유효하지 않거나 만료된 토큰임.
+-   유효하지 않거나 만료된 토큰임.
 
 ###### 404 Not Found:
-- 찜하지 않은 물품.
 
+-   찜하지 않은 물품.
 
 ### `api/v1/user/{user_id}/products/{product_id}`
 
@@ -518,6 +530,10 @@
 ###### 403 Forbidden:
 
 -   user_id 정보가 일치하지 않거나 존재하지 않는 사용자.
+
+###### 404 Not found:
+
+-   존재하지 않는 물품.
 
 ###### 404 Not found:
 
