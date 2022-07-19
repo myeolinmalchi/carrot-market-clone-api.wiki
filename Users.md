@@ -28,11 +28,11 @@
 
 ```json
 {
-    "email": "사용자 이메일(string)",
-    "pw": "사용자 비밀번호(string)",
-    "phone": "사용자 전화번호(string)",
-    "name": "사용자 본명(string)",
-    "nickname": "사용자 별칭(string)"
+    "email": "[example@gmail.com, 중복 불가](string)",
+    "pw": "[8자 이상, 대소문자, 숫자 및 특수문자 하나 이상 포함](string)",
+    "phone": "[010-xxxx-xxxx, 중복 불가](string)",
+    "name": "[한글만 사용 가능](string)",
+    "nickname": "[30자 이하, 중복 불가](string)"
 }
 ```
 
@@ -363,9 +363,9 @@
 
 ```json
 {
-    "title": "물품 제목(string)",
-    "content": "물품 내용(string)",
-    "price": "물품 가격(optional, number)",
+    "title": "물품 제목[200자 이하](string)",
+    "content": "물품 내용[2000자 이하](string)",
+    "price": "물품 가격[1000원 이상](optional, number)",
     "categoryId": "카테고리 id(number)",
     "userId": "등록할 사용자 id(string)"
 }
@@ -530,6 +530,10 @@
 ###### 403 Forbidden:
 
 -   user_id 정보가 일치하지 않거나 존재하지 않는 사용자.
+
+###### 404 Not found:
+
+-   존재하지 않는 물품.
 
 ###### 404 Not found:
 
