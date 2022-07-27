@@ -240,7 +240,7 @@
 
 ```json
 {
-    "id": "사용자 아이디(string)",
+    "email": "사용자 아이디(string)",
     "pw": "사용자 비밀번호(string),"
 }
 ```
