@@ -30,9 +30,7 @@
         {
             "id": "상품 id(number)",
             "title": "상품 제목(string)",
-            "content": "상품 내용(string)",
             "price": "상품 가격(number, optional)",
-            "categoryId": "카테고리 id(number)",
             "userId": "등록한 사용자 id(string)",
             "regdate": "등록일자(timestamep)",
             "views": "조회수(number)",
