@@ -1,5 +1,3 @@
-## Products
-
 ### `api/v1/products`
 
 #### GET
