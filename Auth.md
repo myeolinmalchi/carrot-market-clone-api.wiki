@@ -1,5 +1,3 @@
-## Auth
-
 ### `All Requests that require Access Token`
 
 ##### Request Header:
