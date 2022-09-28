@@ -1,5 +1,3 @@
-## Users
-
 ### `api/v1/users`
 
 #### POST
