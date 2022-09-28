@@ -19,7 +19,7 @@
 ###### 이미지 파트
 
 -   form name: "file"
--   사용자가 등록한 프로필 이미지를 포함한다.
+-   사용자가 록한 프로필 이미지를 포함한다.
 
 ###### json 파트
 
@@ -30,8 +30,6 @@
 {
     "email": "[example@gmail.com, 중복 불가](string)",
     "pw": "[8자 이상, 대소문자, 숫자 및 특수문자 하나 이상 포함](string)",
-    "phone": "[010-xxxx-xxxx, 중복 불가](string)",
-    "name": "[한글만 사용 가능](string)",
     "nickname": "[30자 이하, 중복 불가](string)"
 }
 ```
@@ -51,8 +49,6 @@
 {
     "email": "이메일 유효성 검사 결과(optional, string)",
     "pw": "비밀번호 유효성 검사 결과(optional, string)",
-    "phone": "전화번호 유효성 검사 결과(optional, string)",
-    "name": "본명 유효성 검사 결과(optional, string)",
     "nickname": "별칭 유효성 검사 결과(optional, string)"
 }
 ```
@@ -97,8 +93,6 @@
 {
     "id": "사용자 아이디(string)",
     "email": "사용자 이메일(string)",
-    "phone": "사용자 전화번호(string)",
-    "name": "사용자 본명(string)",
     "nickname": "사용자 별칭(string)",
     "profileImage": "사용자 프로필 사진 url(string)"
 }
@@ -136,8 +130,6 @@
 ```json
 {
     "pw": "사용자 비밀번호(string)",
-    "phone": "사용자 전화번호(string)",
-    "name": "사용자 본명(string)",
     "nickname": "사용자 별칭(string)",
     "profileImage": "사용자 프로필 사진 url(string)"
 }
@@ -182,8 +174,6 @@
 ```json
 {
     "pw": "비밀번호 유효성 검사 결과(optional, string)",
-    "phone": "전화번호 유효성 검사 결과(optional, string)",
-    "name": "본명 유효성 검사 결과(optional, string)",
     "nickname": "별칭 유효성 검사 결과(optional, string)"
 }
 ```
@@ -302,7 +292,6 @@
             "id": "상품 id(number)",
             "title": "상품 제목(string)",
             "price": "상품 가격(optional, number)",
-            "userId": "등록한 사용자 id(string)",
             "regdate": "등록일자(regdate)",
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
@@ -528,10 +517,6 @@
 ###### 403 Forbidden:
 
 -   user_id 정보가 일치하지 않거나 존재하지 않는 사용자.
-
-###### 404 Not found:
-
--   존재하지 않는 물품.
 
 ###### 404 Not found:
 
