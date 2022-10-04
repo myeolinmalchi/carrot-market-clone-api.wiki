@@ -32,14 +32,8 @@
             "regdate": "등록일자(timestamep)",
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
-            "images": [
-                {
-                    "id": "이미지 id(number)",
-                    "productId": "상품 id(number)",
-                    "url": "이미지 url(string)",
-                    "sequence": "이미지 순서(number)"
-                }
-            ]
+            "chatrooms": "채팅방 수(number)",
+            "thumbnail": "게시글 썸네일 주소(string, optional)"
         }
     ]
 }
@@ -71,11 +65,13 @@
     "content": "상품 내용(string)",
     "price": "상품 가격(number, optional)",
     "categoryId": "카테고리 id(number)",
-    "userId": "등록한 사용자 id(string)",
-    "nickname": "등록한 사용자 별칭(string)",
+    "userId": "등록자 사용자 id(string)",
+    "nickname": "등록자 닉네임(string)",
+    "profileImage": "등록자 프로필 사진 주소(string)",
     "regdate": "등록일자(timestamp)",
     "views": "조회수(number)",
     "wishes": "담은 수(number)",
+    "chatrooms": "채팅방 수 (number)",
     "images": [
         {
             "id": "이미지 id(number)",
