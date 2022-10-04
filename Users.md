@@ -28,7 +28,7 @@
 {
     "email": "[example@gmail.com, 중복 불가](string)",
     "pw": "[8자 이상, 대소문자, 숫자 및 특수문자 하나 이상 포함](string)",
-    "nickname": "[30자 이하, 중복 불가](string)"
+    "nickname": "[10자 이하, 중복 불가](string)"
 }
 ```
 
@@ -293,14 +293,8 @@
             "regdate": "등록일자(regdate)",
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
-            "images": [
-                {
-                    "id": "이미지 id(number)",
-                    "productId": "상품 id(number)",
-                    "url": "이미지 url(string)",
-                    "sequence": "이미지 순서(number)"
-                }
-            ]
+            "chatrooms": "채팅방 수 (number)",
+            "thumbnail": "게시글 썸네일 이미지 주소(string)"
         }
     ]
 }
@@ -350,8 +344,8 @@
 {
     "title": "물품 제목[200자 이하](string)",
     "content": "물품 내용[2000자 이하](string)",
-    "price": "물품 가격[1000원 이상](optional, number)",
-    "categoryId": "카테고리 id(number)",
+    "price": "물품 가격[0원 이상](optional, number)",
+    "categoryId": "카테고리 id[1 ~ 17](number)",
     "userId": "등록할 사용자 id(string)"
 }
 ```
@@ -390,12 +384,87 @@
 {
     "title": "물품 제목 유효성 검사 결과(optional, string)",
     "content": "물품 내용 유효성 검사 결과(optional, string)",
-    "price": "물품 가격 유효성 검사 결과(optional, string)"
+    "price": "물품 가격 유효성 검사 결과(optional, string)",
+    "categoryId": "카테고리 id 유효성 검사 결과(optional, string)"
 }
 ```
 
 -   유효성 검사를 통과한 항목은 값이 비어있음.
 -   카테고리 id, 사용자 id, 이미지 리스트는 유효성 검사를 하지 않음.
+
+### `api/v1/users/{user_id}/products_wish`
+
+#### GET
+
+-   사용자가 찜한 물품 목록을 불러온다.
+
+##### Query String:
+
+-   size: 불러올 물품 수(default: 10, number)
+-   last: 이전에 불러온 물품 목록의 마지막 product id. 값이 없을 경우 가장 최근의 물품 목록부터 불러온다.(optional, number)
+
+##### Request Header:
+
+```json
+{
+    "Authorization": "Access Token(string)"
+}
+```
+
+##### Response:
+
+###### 200 Ok:
+
+-   물품 목록을 정상적으로 불러옴.
+
+```json
+{
+    "size": "불러온 물품 수(number)",
+    "userId": "사용자 id(string)",
+    "products": [
+        {
+            "id": "상품 id(number)",
+            "title": "상품 제목(string)",
+            "price": "상품 가격(optional, number)",
+            "regdate": "등록일자(regdate)",
+            "views": "조회수(number)",
+            "wishes": "담은 수(number)",
+            "chatrooms": "채팅방 수 (number)",
+            "thumbnail": "게시글 썸네일 이미지 주소(string)"
+        }
+    ]
+}
+```
+
+###### 400 Bad Reqeust:
+
+-   올바르지 않은 요청.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
+###### 401 Unauthorized:
+
+-   유효하지 않거나 만료된 토큰임.
+-   body:
+
+```json
+{
+    "message": "오류 메세지(string)"
+}
+```
+
+###### 403 Forbidden:
+
+-   유효한 토큰이나, 권한이 없는 사용자임.
+
+###### 404 Not Found:
+
+-   존재하지 않는 사용자임.
 
 ### `api/v1/users/{user_id}/products/{product_id}/wish`
 
