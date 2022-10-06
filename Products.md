@@ -58,6 +58,11 @@
 
 ##### Response:
 
+###### 200 Ok:
+
+-   물품을 정상적으로 불러옴.
+-   body:
+
 ```json
 {
     "id": "상품 id(number)",
@@ -72,7 +77,7 @@
     "views": "조회수(number)",
     "wishes": "담은 수(number)",
     "chatrooms": "채팅방 수 (number)",
-    "images": [
+    "images(array, optional)": [
         {
             "id": "이미지 id(number)",
             "productId": "상품 id(number)",
@@ -82,3 +87,7 @@
     ]
 }
 ```
+
+###### 404 Not Found:
+
+-   물품이 존재하지 않음.
