@@ -294,7 +294,7 @@
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
             "chatrooms": "채팅방 수 (number)",
-            "thumbnail": "게시글 썸네일 이미지 주소(string)"
+            "thumbnail": "게시글 썸네일 이미지 주소(string, optional)"
         }
     ]
 }
@@ -392,6 +392,73 @@
 -   유효성 검사를 통과한 항목은 값이 비어있음.
 -   카테고리 id, 사용자 id, 이미지 리스트는 유효성 검사를 하지 않음.
 
+### `api/v1/users/{user_id}/products/{product_id}`
+
+#### GET
+
+    - 물품을 담았는지의 여부와 채팅방의 id를 포함하여 단일 물품 정보를 불러온다.
+
+##### Request Header:
+
+```json
+{
+    "Authorization": "Access Token(string)"
+}
+```
+
+##### Response:
+
+###### 200 Ok:
+
+-   물품 정보를 불러옴.
+-   body:
+
+```json
+{
+    "id": "물품 id(string)",
+    "title": "게시글 제목(string)",
+    "content": "게시글 내용(string)",
+    "price": "물품 가격(number, optional)",
+    "categoryId": "물품의 카테고리 id(number)",
+    "userId": "등록자 id(string)",
+    "nickname": "등록자 별칭(string)",
+    "profileImage": "등록자 프로필 이미지(string, optional)",
+    "regdate": "물품 등록 시간(timestamp)",
+    "views": "조회수(number)",
+    "wishes": "물품을 담은 사용자의 수(number)",
+    "chatrooms": "개설된 채팅방의 수(number)",
+    "wished": "물품을 조회하는 사용자가 해당 물품을 담았는지 여부(boolean)",
+    "chatroomId": "물품을 조회하는 사용자의 해당 물품에 대한 채팅방 id(number, optional)",
+    "images(array, optional)": [
+        {
+            "id": "이미지 id(number)",
+            "productId": "물품 id(number)",
+            "url": "이미지 url(string)",
+            "sequence": "이미지 순서(number)"
+        }
+    ]
+}
+```
+
+###### 401 Unauthorized:
+
+-   유효하지 않거나 만료된 토큰.
+-   body:
+
+```json
+{
+    "message": "에러 메세지(string)"
+}
+```
+
+###### 403 Forbidden:
+
+-   액세스 토큰과 uri상의 userId가 일치하지 않음.
+
+###### 404 Not Found:
+
+-   존재하지 않는 productId.
+
 ### `api/v1/users/{user_id}/products_wish`
 
 #### GET
@@ -430,7 +497,7 @@
             "views": "조회수(number)",
             "wishes": "담은 수(number)",
             "chatrooms": "채팅방 수 (number)",
-            "thumbnail": "게시글 썸네일 이미지 주소(string)"
+            "thumbnail": "게시글 썸네일 이미지 주소(string, optional)"
         }
     ]
 }
@@ -567,24 +634,3 @@
 -   물품을 정상적으로 삭제함.
 
 ###### 400 Bad Request:
-
--   올바르지 않은 요청
--   body:
-
-```json
-{
-    "message": "오류 메세지(string)"
-}
-```
-
-###### 401 Unauthorized:
-
--   유효하지 않거나 만료된 토큰.
-
-###### 403 Forbidden:
-
--   user_id 정보가 일치하지 않거나 존재하지 않는 사용자.
-
-###### 404 Not found:
-
--   존재하지 않는 물품.
