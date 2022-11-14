@@ -315,3 +315,27 @@
     "message": "오류 메세지(string)"
 }
 ```
+
+### `ws api/v1/users/{userId}/chats`
+
+#### WebSocket Connection
+
+-   서버와 웹소켓으로 연결한다.
+
+##### Request (현재 서버 미반영. 인증 토큰 없이 사용 가능)
+
+```json
+{
+    "Authorization": "Access Token(string)"
+}
+```
+
+##### Message
+
+```json
+{
+    "message": "메세지 내용(string)",
+    "userId": "전송자 id(string)",
+    "chatroomId": "채팅방 id(string)"
+}
+```
